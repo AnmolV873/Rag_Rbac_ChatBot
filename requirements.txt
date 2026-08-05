@@ -11,7 +11,7 @@ passlib[bcrypt]
 chromadb
 sentence-transformers
 
-google-generativeai
+google-genai
 
 streamlit
 requests
