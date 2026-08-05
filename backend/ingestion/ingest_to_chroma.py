@@ -56,11 +56,18 @@ def ingest():
     print("[4/4] Storing in Chroma ...")
     collection = rebuild_collection()
 
+    metadatas = []
+    for c in chunks:
+        meta = {"department": c.department, "source": c.source}
+        if c.row_id:
+            meta["row_id"] = c.row_id
+        metadatas.append(meta)
+
     collection.add(
         ids=[c.chunk_id for c in chunks],
         embeddings=cast(Any, embeddings),
         documents=texts,
-        metadatas=[{"department": c.department, "source": c.source} for c in chunks],
+        metadatas=metadatas,
     )
 
     print(f"\nDone. {len(chunks)} chunks stored in Chroma collection '{COLLECTION_NAME}'.")

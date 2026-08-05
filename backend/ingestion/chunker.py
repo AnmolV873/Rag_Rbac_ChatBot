@@ -29,11 +29,15 @@ class Chunk:
     - department: metadata used for RBAC filtering at query time
     - source: which file this came from (for citing sources in the answer)
     - chunk_id: unique id for this chunk within Chroma
+    - row_id: for csv-derived chunks, this row's own ID value (e.g.
+      "FINEMP1000"), used for precise exact-match lookups. None for
+      markdown chunks.
     """
     text: str
     department: str
     source: str
     chunk_id: str
+    row_id: str | None = None
 
 
 def split_markdown_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
@@ -85,6 +89,7 @@ def chunk_documents(raw_docs: list[RawDocument]) -> list[Chunk]:
                     department=doc.department,
                     source=doc.source,
                     chunk_id=f"{doc.source}-{counter}",
+                    row_id=doc.row_id,
                 )
             )
 
