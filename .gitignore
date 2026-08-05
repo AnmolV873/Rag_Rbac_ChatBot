@@ -1,1 +1,11 @@
+# Environment & secrets
 .env
+.venv/
+venv/
+
+# Generated vector store data (regenerate with ingest_to_chroma.py)
+chroma_db/
+
+# OS
+.DS_Store
+Thumbs.db
